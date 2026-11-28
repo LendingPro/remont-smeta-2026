@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор стоимости 1 км пробега авто 2026 + таблица расходов и регламента ТО</title>
+  <link rel="canonical" href="https://lendingpro.github.io/remont-smeta-2026/auto.html" />
+  <meta name="description" content="Узнайте реальную цену 1 километра на вашем автомобиле в 2026 году (бензин, ТО, ОСАГО, налог). Скачайте бесплатный Excel-трекер авто и регламента ТО." />
+  <meta property="og:title" content="ProTablicy 2026 — 5 бесплатных онлайн-калькуляторов + Excel-таблицы" />
+  <meta property="og:description" content="Посчитайте реальные цифры за 30 секунд и скачайте готовую таблицу в Excel / Google Таблицах." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --soft: #f1f5f9;
+      --ink: #0b1120;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #059669;
+      --accent-dark: #047857;
+      --accent-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --blue: #2563eb;
+      --purple: #7c3aed;
+      --radius: 16px;
+      --shadow: 0 12px 32px -12px rgba(11, 17, 32, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Top Promo Bar */
+    .top-bar {
+      background: var(--ink);
+      color: #e2e8f0;
+      font-size: 13px;
+      padding: 9px 14px;
+      text-align: center;
+    }
+    .top-bar a { color: #34d399; font-weight: 700; text-decoration: none; margin-left: 6px; }
+    .top-bar a:hover { text-decoration: underline; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0b1120 0%, #059669 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .panel { display: none; padding: 28px 0 36px; }
+    .panel.active { display: block; }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #a7f3d0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(24px, 3.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 900;
+      margin-bottom: 10px;
+      max-width: 820px;
+    }
+    .lead { color: var(--muted); font-size: 15.5px; max-width: 720px; margin-bottom: 22px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .field { margin-bottom: 18px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 7px;
+    }
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .field-val { font-size: 22px; font-weight: 850; color: var(--ink); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); height: 7px; cursor: pointer; }
+    input[type="number"], select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+    }
+    input[type="number"]:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .seg-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: 0.15s;
+    }
+    .seg-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+
+    /* Dark Result Box */
+    .res-box {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .res-kicker { font-size: 13px; color: #94a3b8; font-weight: 600; }
+    .res-big {
+      font-size: clamp(30px, 4.2vw, 42px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 4px 0 8px;
+      line-height: 1.1;
+    }
+    .loss-alert {
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin: 14px 0 18px;
+      line-height: 1.45;
+    }
+    .loss-alert b { color: #fff; }
+    .save-alert {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin: 14px 0 18px;
+      line-height: 1.45;
+    }
+    .save-alert b { color: #fff; }
+
+    .rows { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #cbd5e1;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .row:last-child { border-bottom: none; padding-bottom: 0; }
+    .row b { color: #fff; font-variant-numeric: tabular-nums; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.15s;
+      text-align: center;
+    }
+    .btn-pro { background: #10b981; color: #06281e; }
+    .btn-pro:hover { background: #34d399; transform: translateY(-1px); }
+    .btn-lite {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .btn-lite:hover { background: rgba(255,255,255,0.17); }
+    .anchor-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* Mega Bundle Banner */
+    .bundle-section {
+      margin: 12px 0 46px;
+      background: linear-gradient(135deg, #0b1120 0%, #0f2922 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: center;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 20px 45px -20px rgba(5, 150, 105, 0.45);
+    }
+    @media (max-width: 820px) { .bundle-section { grid-template-columns: 1fr; padding: 24px; } }
+    .bundle-badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 850;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .bundle-section h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; margin-bottom: 10px; }
+    .bundle-section p { color: #cbd5e1; font-size: 15px; margin-bottom: 14px; }
+    .bundle-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bundle-chip {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .bundle-price-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+    }
+    .old-price { text-decoration: line-through; color: #94a3b8; font-size: 18px; font-weight: 700; }
+    .new-price { font-size: 42px; font-weight: 900; color: #34d399; line-height: 1.1; margin: 4px 0 14px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--ink); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    🔥 Мега-Пакет 2026: все 5 PRO-таблиц сразу за <b>990 ₽</b> вместо 2 150 ₽ (-54%)
+    <a id="topBundleLink" href="https://boosty.to/protablicy/posts/2ef03cc2-e74a-4bbf-817e-bc7135584238" target="_blank" rel="noopener">Забрать комплект →</a>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#remont">
+        <span class="brand-icon">P</span>
+        <span>ProTablicy 2026</span>
+      </a>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="remont">🏠 Ремонт</button>
+        <button class="tab-btn" data-tab="ipoteka">🏦 Ипотека</button>
+        <button class="tab-btn" data-tab="budget">💰 Бюджет</button>
+        <button class="tab-btn" data-tab="wb-ozon">📦 WB / Ozon</button>
+        <button class="tab-btn" data-tab="auto">🚗 Авто и ТО</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ==================== 1. РЕМОНТ ==================== -->
+    <section id="panel-remont" class="panel active">
+      <div class="hero-pill">Актуальные цены 2026 • Без регистрации</div>
+      <h1>Калькулятор сметы ремонта квартиры 2026</h1>
+      <p class="lead">Узнайте реальный бюджет ремонта за 30 секунд — с учётом запаса материалов +10% и резерва +15%, о которых молчат прорабы.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="field">
+            <div class="field-head">
+              <span class="field-label">Площадь квартиры</span>
+              <span class="field-val"><span id="rAreaVal">54</span> м²</span>
+            </div>
+            <input id="rArea" type="range" min="20" max="120" value="54" />
+          </div>
+          <div class="field">
+            <span class="field-label" style="display:block;margin-bottom:8px">Уровень ремонта</span>
+            <div class="seg-3" id="rLevel">
+              <button class="seg-btn" data-v="cosmetic">Косметический</button>
+              <button class="seg-btn active" data-v="capital">Капитальный</button>
+              <button class="seg-btn" data-v="design">Дизайнерский</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label" style="display:block;margin-bottom:8px">Тип жилья</span>
+            <div class="seg-3" id="rHouse">
+              <button class="seg-btn" data-v="whitebox">White Box</button>
+              <button class="seg-btn active" data-v="newbuild">Новостройка</button>
+              <button class="seg-btn" data-v="secondary">Вторичка</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label" style="display:block;margin-bottom:8px">Регион</span>
+            <div class="seg-3" id="rReg">
+              <button class="seg-btn" data-v="regions">Регионы</button>
+              <button class="seg-btn active" data-v="million">Миллионник</button>
+              <button class="seg-btn" data-v="msk">Москва / СПб</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card res-box">
+          <div class="res-kicker">Реальный бюджет «под ключ» (с мебелью и резервом)</div>
+          <div class="res-big" id="rTotal">—</div>
+          <div class="loss-alert">
+            ⚠️ <b>Риск скрытых переплат:</b> без учёта «План/Факт» и журнала авансов на такой площади обычно теряют <b id="rLeak">—</b> на доставках, переделках и доплатах бригаде.
+          </div>
+          <div class="rows">
+            <div class="row"><span>Работы мастеров</span><b id="rWork">—</b></div>
+            <div class="row"><span>Материалы (с запасом +10%)</span><b id="rMat">—</b></div>
+            <div class="row"><span>Мебель и базовая техника</span><b id="rFurn">—</b></div>
+            <div class="row"><span>Резерв на непредвиденное (+15%)</span><b id="rRes">—</b></div>
+          </div>
+          <a class="btn btn-pro" href="https://boosty.to/protablicy/posts/99f6c329-516e-44e7-98f2-2659e76f352b" target="_blank" rel="noopener">
+            🔒 Забрать полную PRO-смету (6 вкладок) — 490 ₽
+          </a>
+          <a class="btn btn-lite" href="FREE_Smeta_Remonta_Lite_2026.xlsx" download>
+            ⬇ Скачать бесплатную Lite-таблицу (.xlsx)
+          </a>
+          <div class="anchor-note">Стоит 490 ₽ — защищает бюджет на сотни тысяч. Выдача файла 24/7.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ИПОТЕКА ==================== -->
+    <section id="panel-ipoteka" class="panel">
+      <div class="hero-pill">Математика против переплаты банку</div>
+      <h1>Калькулятор досрочного погашения ипотеки 2026</h1>
+      <p class="lead">Посмотрите, сколько миллионов рублей и лет жизни вы заберёте обратно у банка, если добавлять небольшую сумму досрочно каждый месяц.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="field">
+            <div class="field-head"><span class="field-label">Сумма ипотеки / кредита</span><span class="field-val" id="iSumVal">5 500 000 ₽</span></div>
+            <input id="iSum" type="range" min="1000000" max="15000000" step="250000" value="5500000" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span class="field-label">Ставка годовых</span><span class="field-val"><span id="iRateVal">16</span>%</span></div>
+            <input id="iRate" type="range" min="6" max="26" step="0.5" value="16" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span class="field-label">Срок кредита</span><span class="field-val"><span id="iYearsVal">20</span> лет</span></div>
+            <input id="iYears" type="range" min="5" max="30" step="1" value="20" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span class="field-label">Досрочно каждый месяц</span><span class="field-val" id="iExtraVal">15 000 ₽</span></div>
+            <input id="iExtra" type="range" min="0" max="100000" step="2500" value="15000" />
+          </div>
+        </div>
+
+        <div class="card res-box">
+          <div class="res-kicker">Ваша чистая экономия на процентах банку</div>
+          <div class="res-big" style="color:#34d399" id="iSaved">—</div>
+          <div class="save-alert">
+            ✅ <b>Закроете ипотеку быстрее на <span id="iYearsSaved">—</span>!</b> В PRO-таблице расписан каждый из 240 месяцев — можно вписывать разовые взносы (премии, маткапитал, вычет) и сразу видеть новую дату свободы.
+          </div>
+          <div class="rows">
+            <div class="row"><span>Обычный платёж в месяц</span><b id="iPay">—</b></div>
+            <div class="row"><span>Переплата БЕЗ досрочки</span><b id="iOverNo">—</b></div>
+            <div class="row"><span>Переплата С досрочкой</span><b id="iOverYes">—</b></div>
+          </div>
+          <a class="btn btn-pro" href="https://boosty.to/protablicy/posts/33a2b6b0-b77e-41e4-b4eb-0151f5c6fb2e" target="_blank" rel="noopener">
+            🔒 Получить PRO-график на 240 мес. — 390 ₽
+          </a>
+          <a class="btn btn-lite" href="FREE_Ipoteka_Lite_2026.xlsx" download>
+            ⬇ Скачать бесплатную Lite-таблицу (.xlsx)
+          </a>
+          <div class="anchor-note">390 ₽ один раз — экономит миллионы рублей. Excel + Google Таблицы.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. БЮДЖЕТ ==================== -->
+    <section id="panel-budget" class="panel">
+      <div class="hero-pill">Правило 50 / 30 / 20 • Подушка безопасности</div>
+      <h1>Калькулятор семейного бюджета и подушки 2026</h1>
+      <p class="lead">Узнайте, сколько безопасно тратить на «хотелки» и сколько нужно отложить, чтобы спокойно прожить 6 месяцев без дохода.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="field">
+            <div class="field-head"><span class="field-label">Общий доход семьи в месяц</span><span class="field-val" id="bIncVal">180 000 ₽</span></div>
+            <input id="bInc" type="range" min="40000" max="600000" step="5000" value="180000" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span class="field-label">Обязательные траты (жильё, еда, ЖКХ)</span><span class="field-val" id="bNeedVal">95 000 ₽</span></div>
+            <input id="bNeed" type="range" min="20000" max="400000" step="5000" value="95000" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span class="field-label">Уже есть в накоплениях</span><span class="field-val" id="bHaveVal">120 000 ₽</span></div>
+            <input id="bHave" type="range" min="0" max="2000000" step="20000" value="120000" />
+          </div>
+        </div>
+
+        <div class="card res-box">
+          <div class="res-kicker">Цель финансовой подушки (6 мес. жизни)</div>
+          <div class="res-big" id="bPillow">—</div>
+          <div class="loss-alert" id="bAlert">
+            ⚠️ Без учёта мелких трат семьи обычно теряют до <b>25% дохода</b> на маркетплейсах и доставках. PRO-таблица сама подсвечивает красным перерасход по каждой категории.
+          </div>
+          <div class="rows">
+            <div class="row"><span>Лимит на обязательные (50%)</span><b id="b50">—</b></div>
+            <div class="row"><span>Лимит на желания (30%)</span><b id="b30">—</b></div>
+            <div class="row"><span>Нужно откладывать в месяц (20%)</span><b id="b20">—</b></div>
+            <div class="row"><span>Месяцев до полной подушки</span><b id="bMonths">—</b></div>
+          </div>
+          <a class="btn btn-pro" href="https://boosty.to/protablicy/posts/8a79569c-8630-4ea4-a2fe-4902e43662a9" target="_blank" rel="noopener">
+            🔒 Получить PRO-бюджет (5 вкладок + цели) — 390 ₽
+          </a>
+          <a class="btn btn-lite" href="FREE_Semeyny_Budget_Lite_2026.xlsx" download>
+            ⬇ Скачать бесплатную Lite-таблицу (.xlsx)
+          </a>
+          <div class="anchor-note">Открывается на телефоне в Google Таблицах • Выдача 24/7.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. WB / OZON ==================== -->
+    <section id="panel-wb-ozon" class="panel">
+      <div class="hero-pill">Для селлеров Wildberries и Ozon 2026</div>
+      <h1>Калькулятор юнит-экономики WB и Ozon (с учётом выкупа)</h1>
+      <p class="lead">6 из 10 новичков торгуют в минус, потому что забывают про покатушки при низком выкупе и ДРР. Проверьте свой товар прямо сейчас.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="field">
+            <div class="field-head"><span class="field-label">Цена продажи на МП</span><span class="field-val" id="wPriceVal">1 890 ₽</span></div>
+            <input id="wPrice" type="range" min="300" max="10000" step="50" value="1890" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span class="field-label">Себестоимость + упаковка</span><span class="field-val" id="wCogsVal">560 ₽</span></div>
+            <input id="wCogs" type="range" min="50" max="5000" step="20" value="560" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span class="field-label">Процент выкупа (одежда ~35%, товары ~85%)</span><span class="field-val"><span id="wBuyVal">75</span>%</span></div>
+            <input id="wBuy" type="range" min="25" max="98" step="1" value="75" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span class="field-label">Реклама (ДРР)</span><span class="field-val"><span id="wDrrVal">12</span>%</span></div>
+            <input id="wDrr" type="range" min="0" max="35" step="1" value="12" />
+          </div>
+        </div>
+
+        <div class="card res-box">
+          <div class="res-kicker">Чистая прибыль с 1 выкупа (после всех расходов и УСН 6%)</div>
+          <div class="res-big" id="wProf">—</div>
+          <div class="loss-alert" id="wAlert">
+            ⚠️ <b>Внимание к выкупу:</b> реальная логистика с учётом возвратов составляет <b id="wLogReal">—</b> на каждый выкуп!
+          </div>
+          <div class="rows">
+            <div class="row"><span>Комиссия МП (22%)</span><b id="wComm">—</b></div>
+            <div class="row"><span>Реклама (ДРР) + Налог УСН 6%</span><b id="wAdTax">—</b></div>
+            <div class="row"><span>Маржинальность</span><b id="wMargin">—</b></div>
+            <div class="row"><span>ROI на вложенный рубль</span><b id="wRoi">—</b></div>
+          </div>
+          <a class="btn btn-pro" href="https://boosty.to/protablicy/posts/6346290a-4d32-4346-887e-bbfd074ac943" target="_blank" rel="noopener">
+            🔒 Получить PRO-таблицу WB/Ozon (все SKU + партия) — 590 ₽
+          </a>
+          <a class="btn btn-lite" href="FREE_Unit_WB_Ozon_Lite_2026.xlsx" download>
+            ⬇ Скачать бесплатную Lite-таблицу (.xlsx)
+          </a>
+          <div class="anchor-note">Одна ошибка в юнит-экономике стоит 50 000+ ₽ на закупке. Таблица — 590 ₽.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. АВТО ==================== -->
+    <section id="panel-auto" class="panel">
+      <div class="hero-pill">Реальная цена владения авто 2026</div>
+      <h1>Калькулятор реальной стоимости 1 км пробега</h1>
+      <p class="lead">Бензин — это меньше половины расходов на машину. Посчитайте, во сколько реально обходится ваш автомобиль в год и за каждый километр.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="field">
+            <div class="field-head"><span class="field-label">Пробег за год</span><span class="field-val"><span id="aKmVal">18 000</span> км</span></div>
+            <input id="aKm" type="range" min="5000" max="50000" step="1000" value="18000" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span class="field-label">Расход топлива на 100 км</span><span class="field-val"><span id="aConsVal">9.5</span> л</span></div>
+            <input id="aCons" type="range" min="5" max="20" step="0.5" value="9.5" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span class="field-label">ТО, ремонты, ОСАГО, налог, мойки в год</span><span class="field-val" id="aServVal">65 000 ₽</span></div>
+            <input id="aServ" type="range" min="15000" max="250000" step="5000" value="65000" />
+          </div>
+        </div>
+
+        <div class="card res-box">
+          <div class="res-kicker">Реальная стоимость 1 километра пути</div>
+          <div class="res-big" style="color:#fbbf24" id="aPerKm">—</div>
+          <div class="save-alert">
+            🔧 <b>Не пропустите замену масла и ГРМ:</b> в PRO-таблице встроен регламент ТО — просто вбиваете пробег, и срочные замены загораются красным.
+          </div>
+          <div class="rows">
+            <div class="row"><span>Топливо за год (АИ-95 по 62 ₽)</span><b id="aFuel">—</b></div>
+            <div class="row"><span>Всего расходов за год</span><b id="aYear">—</b></div>
+            <div class="row"><span>Обходится в месяц</span><b id="aMonth">—</b></div>
+          </div>
+          <a class="btn btn-pro" href="https://boosty.to/protablicy/posts/ace0a39c-afa0-487d-8968-ab22a7dcf0cd" target="_blank" rel="noopener">
+            🔒 Получить PRO-трекер авто + Регламент ТО — 290 ₽
+          </a>
+          <a class="btn btn-lite" href="FREE_Auto_Tracker_Lite_2026.xlsx" download>
+            ⬇ Скачать бесплатную Lite-таблицу (.xlsx)
+          </a>
+          <div class="anchor-note">Дешевле 5 литров бензина — 290 ₽ навсегда. Выдача 24/7.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MEGA BUNDLE 5-IN-1 ==================== -->
+    <section class="bundle-section">
+      <div>
+        <span class="bundle-badge">ВЫГОДА -54% • ХИТ ПРОДАЖ</span>
+        <h2>Мега-Пакет: сразу ВСЕ 5 PRO-таблиц 2026 в одном архиве</h2>
+        <p>Зачем покупать по одной? Заберите полный комплект для ремонта, ипотеки, семейного бюджета, маркетплейсов и автомобиля по цене двух таблиц — один раз и навсегда.</p>
+        <div class="bundle-list">
+          <span class="bundle-chip">🏠 Смета ремонта (490 ₽)</span>
+          <span class="bundle-chip">🏦 Ипотека 240 мес. (390 ₽)</span>
+          <span class="bundle-chip">💰 Бюджет 50/30/20 (390 ₽)</span>
+          <span class="bundle-chip">📦 Юнит WB/Ozon (590 ₽)</span>
+          <span class="bundle-chip">🚗 Авто + ТО (290 ₽)</span>
+        </div>
+      </div>
+      <div class="bundle-price-box">
+        <div class="old-price">2 150 ₽</div>
+        <div class="new-price">990 ₽</div>
+        <a id="mainBundleLink" class="btn btn-pro" href="https://boosty.to/protablicy/posts/2ef03cc2-e74a-4bbf-817e-bc7135584238" target="_blank" rel="noopener">
+          Забрать все 5 таблиц — 990 ₽
+        </a>
+        <div class="anchor-note" style="margin-top:10px">Экономия 1 160 ₽ • Моментальная выдача .zip</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      ProTablicy 2026 • Все 5 PRO-шаблонов доступны в нашем магазине <a href="https://boosty.to/protablicy" target="_blank" rel="noopener">boosty.to/protablicy</a>
+    </div>
+  </footer>
+
+  <script>
+    const fmt = (n) => new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' ₽';
+    const fmtK = (n) => new Intl.NumberFormat('ru-RU').format(Math.round(n / 1000) * 1000) + ' ₽';
+
+    // Tab navigation with URL hash support (#remont, #ipoteka, #budget, #wb-ozon, #auto)
+    function activateTab(id) {
+      const valid = ['remont', 'ipoteka', 'budget', 'wb-ozon', 'auto'];
+      const tab = valid.includes(id) ? id : 'remont';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        history.replaceState(null, '', '#' + b.dataset.tab);
+        activateTab(b.dataset.tab);
+      });
+    });
+    window.addEventListener('hashchange', () => activateTab(location.hash.replace('#', '')));
+    activateTab(location.hash.replace('#', '') || 'auto');
+
+    // 1. REMONT
+    const rState = { area: 54, level: 'capital', house: 'newbuild', reg: 'million' };
+    const RW = { cosmetic: 9500, capital: 19500, design: 31000 };
+    const RM = { cosmetic: 7500, capital: 17500, design: 30000 };
+    const RF = { cosmetic: 6500, capital: 11500, design: 18500 };
+    const RH = { whitebox: 0.78, newbuild: 1.0, secondary: 1.18 };
+    const RR = { regions: 0.82, million: 1.0, msk: 1.38 };
+    function calcRemont() {
+      const a = rState.area, hm = RH[rState.house], rm = RR[rState.reg];
+      const work = a * RW[rState.level] * hm * rm;
+      const mat  = a * RM[rState.level] * (rState.house === 'whitebox' ? 0.85 : 1) * (0.9 + 0.1 * rm) * 1.1;
+      const furn = a * RF[rState.level] * (0.92 + 0.08 * rm);
+      const res  = (work + mat + furn) * 0.15;
+      const tot  = work + mat + furn + res;
+      document.getElementById('rAreaVal').textContent = a;
+      document.getElementById('rTotal').textContent = fmtK(tot);
+      document.getElementById('rLeak').textContent = fmtK((work + mat) * 0.14);
+      document.getElementById('rWork').textContent = fmtK(work);
+      document.getElementById('rMat').textContent = fmtK(mat);
+      document.getElementById('rFurn').textContent = fmtK(furn);
+      document.getElementById('rRes').textContent = fmtK(res);
+    }
+    document.getElementById('rArea').addEventListener('input', e => { rState.area = +e.target.value; calcRemont(); });
+    [['rLevel','level'], ['rHouse','house'], ['rReg','reg']].forEach(([id, key]) => {
+      document.getElementById(id).querySelectorAll('.seg-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.getElementById(id).querySelectorAll('.seg-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          rState[key] = b.dataset.v;
+          calcRemont();
+        });
+      });
+    });
+
+    // 2. IPOTEKA
+    function calcIpoteka() {
+      const S = +document.getElementById('iSum').value;
+      const r = (+document.getElementById('iRate').value) / 100 / 12;
+      const n = (+document.getElementById('iYears').value) * 12;
+      const extra = +document.getElementById('iExtra').value;
+      document.getElementById('iSumVal').textContent = fmt(S);
+      document.getElementById('iRateVal').textContent = document.getElementById('iRate').value;
+      document.getElementById('iYearsVal').textContent = document.getElementById('iYears').value;
+      document.getElementById('iExtraVal').textContent = fmt(extra);
+
+      const pmt = S * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const overNo = pmt * n - S;
+
+      let bal = S, overYes = 0, m = 0;
+      while (bal > 1 && m < 600) {
+        const intr = bal * r;
+        overYes += intr;
+        const pay = Math.min(bal + intr, pmt + extra);
+        bal = Math.max(0, bal - (pay - intr));
+        m++;
+      }
+      const saved = Math.max(0, overNo - overYes);
+      const yrsSaved = Math.max(0, (n - m) / 12);
+      document.getElementById('iSaved').textContent = fmtK(saved);
+      document.getElementById('iYearsSaved').textContent = yrsSaved.toFixed(1) + ' лет';
+      document.getElementById('iPay').textContent = fmt(pmt);
+      document.getElementById('iOverNo').textContent = fmtK(overNo);
+      document.getElementById('iOverYes').textContent = fmtK(overYes);
+    }
+    ['iSum','iRate','iYears','iExtra'].forEach(id => document.getElementById(id).addEventListener('input', calcIpoteka));
+
+    // 3. BUDGET
+    function calcBudget() {
+      const inc = +document.getElementById('bInc').value;
+      const need = +document.getElementById('bNeed').value;
+      const have = +document.getElementById('bHave').value;
+      document.getElementById('bIncVal').textContent = fmt(inc);
+      document.getElementById('bNeedVal').textContent = fmt(need);
+      document.getElementById('bHaveVal').textContent = fmt(have);
+      const pillow = need * 6;
+      const saveMo = inc * 0.20;
+      const left = Math.max(0, pillow - have);
+      const months = saveMo > 0 ? Math.ceil(left / saveMo) : 0;
+      document.getElementById('bPillow').textContent = fmtK(pillow);
+      document.getElementById('b50').textContent = fmt(inc * 0.5);
+      document.getElementById('b30').textContent = fmt(inc * 0.3);
+      document.getElementById('b20').textContent = fmt(saveMo);
+      document.getElementById('bMonths').textContent = months === 0 ? 'Уже собрана!' : (months + ' мес.');
+    }
+    ['bInc','bNeed','bHave'].forEach(id => document.getElementById(id).addEventListener('input', calcBudget));
+
+    // 4. WB / OZON
+    function calcWb() {
+      const price = +document.getElementById('wPrice').value;
+      const cogs = +document.getElementById('wCogs').value;
+      const buy = (+document.getElementById('wBuy').value) / 100;
+      const drr = (+document.getElementById('wDrr').value) / 100;
+      document.getElementById('wPriceVal').textContent = fmt(price);
+      document.getElementById('wCogsVal').textContent = fmt(cogs);
+      document.getElementById('wBuyVal').textContent = document.getElementById('wBuy').value;
+      document.getElementById('wDrrVal').textContent = document.getElementById('wDrr').value;
+
+      const comm = price * 0.22;
+      const logBase = 115, revLog = 50;
+      const logReal = logBase + ((1 - buy) / buy) * (logBase + revLog);
+      const adTax = price * (drr + 0.06);
+      const prof = price - cogs - comm - logReal - adTax;
+      const margin = price > 0 ? (prof / price * 100) : 0;
+      const roi = cogs > 0 ? (prof / cogs * 100) : 0;
+
+      const profEl = document.getElementById('wProf');
+      profEl.textContent = (prof >= 0 ? '+' : '') + fmt(prof);
+      profEl.style.color = prof >= 0 ? '#34d399' : '#f87171';
+      document.getElementById('wLogReal').textContent = fmt(logReal);
+      document.getElementById('wComm').textContent = fmt(comm);
+      document.getElementById('wAdTax').textContent = fmt(adTax);
+      document.getElementById('wMargin').textContent = margin.toFixed(1) + '%';
+      document.getElementById('wRoi').textContent = roi.toFixed(0) + '%';
+    }
+    ['wPrice','wCogs','wBuy','wDrr'].forEach(id => document.getElementById(id).addEventListener('input', calcWb));
+
+    // 5. AUTO
+    function calcAuto() {
+      const km = +document.getElementById('aKm').value;
+      const cons = +document.getElementById('aCons').value;
+      const serv = +document.getElementById('aServ').value;
+      document.getElementById('aKmVal').textContent = new Intl.NumberFormat('ru-RU').format(km);
+      document.getElementById('aConsVal').textContent = cons;
+      document.getElementById('aServVal').textContent = fmt(serv);
+      const fuel = (km / 100) * cons * 62;
+      const year = fuel + serv;
+      document.getElementById('aPerKm').textContent = (year / km).toFixed(1) + ' ₽/км';
+      document.getElementById('aFuel').textContent = fmtK(fuel);
+      document.getElementById('aYear').textContent = fmtK(year);
+      document.getElementById('aMonth').textContent = fmt(year / 12);
+    }
+    ['aKm','aCons','aServ'].forEach(id => document.getElementById(id).addEventListener('input', calcAuto));
+
+    calcRemont(); calcIpoteka(); calcBudget(); calcWb(); calcAuto();
+  </script>
+</body>
+</html>

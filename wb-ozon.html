@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Калькулятор юнит-экономики Wildberries и Ozon 2026 с учётом процента выкупа и ДРР</title>
+  <title>Калькулятор прибыли Wildberries и Ozon 2026 с учётом выкупа, хранения и ДРР</title>
   <link rel="canonical" href="https://lendingpro.github.io/remont-smeta-2026/wb-ozon.html" />
-  <meta name="description" content="Бесплатный онлайн-калькулятор юнит-экономики WB и Ozon 2026: реальная логистика с покатушками, комиссия, ДРР, УСН 6%, чистая прибыль и ROI. Бесплатный Excel-шаблон." />
+  <meta name="description" content="5 бесплатных онлайн-калькуляторов 2026 года без регистрации: смета ремонта квартиры, досрочное погашение ипотеки, семейный бюджет 50/30/20, юнит-экономика Wildberries/Ozon и расходы на авто. Бесплатные Excel-таблицы." />
   <meta property="og:title" content="ProTablicy 2026 — 5 бесплатных онлайн-калькуляторов + Excel-таблицы" />
   <meta property="og:description" content="Посчитайте реальные цифры за 30 секунд и скачайте готовую таблицу в Excel / Google Таблицах." />
   <meta property="og:type" content="website" />
@@ -334,7 +334,7 @@
 </head>
 <body>
   <div class="top-bar">
-    🔥 Мега-Пакет 2026: все 5 PRO-таблиц сразу за <b>990 ₽</b> вместо 2 150 ₽ (-54%)
+    🔥 Мега-Пакет 2026: все 8 готовых таблиц сразу за <b>1 290 ₽</b> вместо 3 720 ₽ (-65%)
     <a id="topBundleLink" href="https://boosty.to/protablicy/posts/2ef03cc2-e74a-4bbf-817e-bc7135584238" target="_blank" rel="noopener">Забрать комплект →</a>
   </div>
 
@@ -350,6 +350,8 @@
         <button class="tab-btn" data-tab="budget">💰 Бюджет</button>
         <button class="tab-btn" data-tab="wb-ozon">📦 WB / Ozon</button>
         <button class="tab-btn" data-tab="auto">🚗 Авто и ТО</button>
+        <a class="tab-btn" href="kredity-vklady.html" style="text-decoration:none">💳 Кредиты и Вклады</a>
+        <a class="tab-btn" href="b2b.html" style="text-decoration:none">📊 Для ИП и бизнеса</a>
       </div>
     </div>
   </header>
@@ -533,30 +535,34 @@
             <input id="wBuy" type="range" min="25" max="98" step="1" value="75" />
           </div>
           <div class="field">
-            <div class="field-head"><span class="field-label">Реклама (ДРР)</span><span class="field-val"><span id="wDrrVal">12</span>%</span></div>
+            <div class="field-head"><span class="field-label">Реклама (ДРР от суммы выкупов)</span><span class="field-val"><span id="wDrrVal">12</span>%</span></div>
             <input id="wDrr" type="range" min="0" max="35" step="1" value="12" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span class="field-label">Платное хранение на складе (на 1 выкуп)</span><span class="field-val" id="wStorVal">35 ₽</span></div>
+            <input id="wStor" type="range" min="0" max="250" step="5" value="35" />
           </div>
         </div>
 
         <div class="card res-box">
-          <div class="res-kicker">Чистая прибыль с 1 выкупа (после всех расходов и УСН 6%)</div>
+          <div class="res-kicker">Чистая прибыль с 1 выкупа (с учётом возвратов, хранения и УСН 6%)</div>
           <div class="res-big" id="wProf">—</div>
           <div class="loss-alert" id="wAlert">
-            ⚠️ <b>Внимание к выкупу:</b> реальная логистика с учётом возвратов составляет <b id="wLogReal">—</b> на каждый выкуп!
+            ⚠️ <b>Внимание к выкупу:</b> реальная логистика с учётом возвратов составляет <b id="wLogReal">—</b> на каждый выкуп (+ хранение <b id="wStorOut">—</b>)!
           </div>
           <div class="rows">
             <div class="row"><span>Комиссия МП (22%)</span><b id="wComm">—</b></div>
-            <div class="row"><span>Реклама (ДРР) + Налог УСН 6%</span><b id="wAdTax">—</b></div>
+            <div class="row"><span>Реклама (ДРР от выкупов) + Налог УСН 6%</span><b id="wAdTax">—</b></div>
             <div class="row"><span>Маржинальность</span><b id="wMargin">—</b></div>
             <div class="row"><span>ROI на вложенный рубль</span><b id="wRoi">—</b></div>
           </div>
           <a class="btn btn-pro" href="https://boosty.to/protablicy/posts/6346290a-4d32-4346-887e-bbfd074ac943" target="_blank" rel="noopener">
-            🔒 Получить PRO-таблицу WB/Ozon (все SKU + партия) — 590 ₽
+            🔒 Получить PRO-таблицу WB/Ozon (все товары + план партии) — 590 ₽
           </a>
           <a class="btn btn-lite" href="FREE_Unit_WB_Ozon_Lite_2026.xlsx" download>
-            ⬇ Скачать бесплатную Lite-таблицу (.xlsx)
+            ⬇ Сначала проверьте бесплатную Lite-таблицу (.xlsx)
           </a>
-          <div class="anchor-note">Одна ошибка в юнит-экономике стоит 50 000+ ₽ на закупке. Таблица — 590 ₽.</div>
+          <div class="anchor-note">Открывается без платного Office (в Google Таблицах на ПК и телефоне) • Разовая оплата, выдача 24/7.</div>
         </div>
       </div>
     </section>
@@ -608,31 +614,34 @@
     <!-- ==================== MEGA BUNDLE 5-IN-1 ==================== -->
     <section class="bundle-section">
       <div>
-        <span class="bundle-badge">ВЫГОДА -54% • ХИТ ПРОДАЖ</span>
-        <h2>Мега-Пакет: сразу ВСЕ 5 PRO-таблиц 2026 в одном архиве</h2>
-        <p>Зачем покупать по одной? Заберите полный комплект для ремонта, ипотеки, семейного бюджета, маркетплейсов и автомобиля по цене двух таблиц — один раз и навсегда.</p>
+        <span class="bundle-badge">ВЫГОДА -65% • ХИТ ПРОДАЖ</span>
+        <h2>Мега-Пакет: сразу ВСЕ 8 умных таблиц 2026 в одном архиве</h2>
+        <p>Зачем покупать по одной? Заберите полный комплект готовых таблиц для дома, семьи, авто и бизнеса по цене трёх — один раз и навсегда. Понятная инструкция внутри каждого файла.</p>
         <div class="bundle-list">
-          <span class="bundle-chip">🏠 Смета ремонта (490 ₽)</span>
-          <span class="bundle-chip">🏦 Ипотека 240 мес. (390 ₽)</span>
-          <span class="bundle-chip">💰 Бюджет 50/30/20 (390 ₽)</span>
-          <span class="bundle-chip">📦 Юнит WB/Ozon (590 ₽)</span>
-          <span class="bundle-chip">🚗 Авто + ТО (290 ₽)</span>
+          <span class="bundle-chip">🏠 Смета ремонта</span>
+          <span class="bundle-chip">🏦 Досрочная ипотека</span>
+          <span class="bundle-chip">💰 Семейный бюджет</span>
+          <span class="bundle-chip">🚗 Расходы на авто и ТО</span>
+          <span class="bundle-chip">📦 Прибыль WB и Ozon</span>
+          <span class="bundle-chip">📊 Учёт денег и прибыли</span>
+          <span class="bundle-chip">🎯 Учёт клиентов и заказов</span>
+          <span class="bundle-chip">🧾 Налоги ИП 2026</span>
         </div>
       </div>
       <div class="bundle-price-box">
-        <div class="old-price">2 150 ₽</div>
-        <div class="new-price">990 ₽</div>
+        <div class="old-price">3 720 ₽</div>
+        <div class="new-price">1 290 ₽</div>
         <a id="mainBundleLink" class="btn btn-pro" href="https://boosty.to/protablicy/posts/2ef03cc2-e74a-4bbf-817e-bc7135584238" target="_blank" rel="noopener">
-          Забрать все 5 таблиц — 990 ₽
+          Забрать все 8 таблиц — 1 290 ₽
         </a>
-        <div class="anchor-note" style="margin-top:10px">Экономия 1 160 ₽ • Моментальная выдача .zip</div>
+        <div class="anchor-note" style="margin-top:10px">Экономия 2 430 ₽ • Моментальная выдача .zip</div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      ProTablicy 2026 • Все 5 PRO-шаблонов доступны в нашем магазине <a href="https://boosty.to/protablicy" target="_blank" rel="noopener">boosty.to/protablicy</a>
+      ProTablicy 2026 • Все 10 готовых таблиц и Мега-Пакет доступны в нашем магазине <a href="https://boosty.to/protablicy" target="_blank" rel="noopener">boosty.to/protablicy</a>
     </div>
   </footer>
 
@@ -742,22 +751,24 @@
     }
     ['bInc','bNeed','bHave'].forEach(id => document.getElementById(id).addEventListener('input', calcBudget));
 
-    // 4. WB / OZON
+    // 4. WB / OZON (with buyout-adjusted logistics, paid storage & DRR on bought-out revenue)
     function calcWb() {
       const price = +document.getElementById('wPrice').value;
       const cogs = +document.getElementById('wCogs').value;
       const buy = (+document.getElementById('wBuy').value) / 100;
       const drr = (+document.getElementById('wDrr').value) / 100;
+      const stor = +document.getElementById('wStor').value;
       document.getElementById('wPriceVal').textContent = fmt(price);
       document.getElementById('wCogsVal').textContent = fmt(cogs);
       document.getElementById('wBuyVal').textContent = document.getElementById('wBuy').value;
       document.getElementById('wDrrVal').textContent = document.getElementById('wDrr').value;
+      document.getElementById('wStorVal').textContent = fmt(stor);
 
       const comm = price * 0.22;
       const logBase = 115, revLog = 50;
       const logReal = logBase + ((1 - buy) / buy) * (logBase + revLog);
       const adTax = price * (drr + 0.06);
-      const prof = price - cogs - comm - logReal - adTax;
+      const prof = price - cogs - comm - logReal - stor - adTax;
       const margin = price > 0 ? (prof / price * 100) : 0;
       const roi = cogs > 0 ? (prof / cogs * 100) : 0;
 
@@ -765,12 +776,13 @@
       profEl.textContent = (prof >= 0 ? '+' : '') + fmt(prof);
       profEl.style.color = prof >= 0 ? '#34d399' : '#f87171';
       document.getElementById('wLogReal').textContent = fmt(logReal);
+      document.getElementById('wStorOut').textContent = fmt(stor);
       document.getElementById('wComm').textContent = fmt(comm);
       document.getElementById('wAdTax').textContent = fmt(adTax);
       document.getElementById('wMargin').textContent = margin.toFixed(1) + '%';
       document.getElementById('wRoi').textContent = roi.toFixed(0) + '%';
     }
-    ['wPrice','wCogs','wBuy','wDrr'].forEach(id => document.getElementById(id).addEventListener('input', calcWb));
+    ['wPrice','wCogs','wBuy','wDrr','wStor'].forEach(id => document.getElementById(id).addEventListener('input', calcWb));
 
     // 5. AUTO
     function calcAuto() {
